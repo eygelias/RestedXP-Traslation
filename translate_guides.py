@@ -102,7 +102,7 @@ CONDITIONAL_RE = re.compile(r"<<\s*(.+?)\s*$")
 
 # Comandos con ID numérico (para buscar entidad por ID)
 COMMAND_ID_PATTERNS = [
-    ("quests", re.compile(r"^\s*\.(?:accept|turnin|complete|daily|weekly)\s+(\d+)\b", re.IGNORECASE)),
+    ("quests", re.compile(r"^\s*\.(?:accept|turnin|complete|daily|weekly|abandon)\s+(\d+)\b", re.IGNORECASE)),
     ("items", re.compile(r"^\s*\.(?:collect|use|itemcount|destroy|buy|sell|equip)\s+(\d+)\b", re.IGNORECASE)),
     ("spells", re.compile(r"^\s*\.(?:cast|train)\s+(\d+)\b", re.IGNORECASE)),
 ]
@@ -966,6 +966,11 @@ class DescriptionTranslator:
         self.cache = load_json(self.cache_file, {})
         if not isinstance(self.cache, dict):
             self.cache = {}
+        # Recuperación de caché envenenada: una entrada idéntica al original
+        # no es una traducción (pasaba si la red fallaba y se guardaba el texto
+        # en inglés como "traducido", dejando la guía en inglés para siempre).
+        for _k in [k for k, v in self.cache.items() if str(v) == str(k)]:
+            del self.cache[_k]
 
         self.google = None
         self.mymemory = None
@@ -1049,11 +1054,14 @@ class DescriptionTranslator:
         snapshot = None
         with self._lock:
             self.stats[provider] = self.stats.get(provider, 0) + 1
-            self.cache[key] = translated
-            self._unsaved += 1
-            if self._unsaved >= 25:
-                self._unsaved = 0
-                snapshot = self.cache.copy()
+            # Solo se memorizan traducciones REALES: cachear texto sin traducir
+            # (fallo de red) lo congelaría en inglés para siempre.
+            if provider != "unchanged":
+                self.cache[key] = translated
+                self._unsaved += 1
+                if self._unsaved >= 25:
+                    self._unsaved = 0
+                    snapshot = self.cache.copy()
         if snapshot is not None:
             save_json(self.cache_file, snapshot)
         return translated
@@ -1224,6 +1232,24 @@ class GuideTranslator:
             translated = self.db.translate_name(sections[0], name, file=file, line=line_no, context=context)
         return f"{translated}::{entity_id}" if entity_id else translated
 
+    def _resolve_bracket_unit(self, inner: str, *, file: str, line_no: int) -> str:
+        """[|cRXP_TAG_Nombre|r] -> nombre oficial de la DB, con sintaxis intacta."""
+        m = re.match(r"^\s*(\|cRXP_(FRIENDLY|ENEMY|LOOT|PICK)_)([^|]*?)(\|r)\s*$", inner)
+        if not m:
+            return "[" + inner + "]"  # forma desconocida: se conserva intacta
+        prefix, tag_type, name, reset = m.groups()
+        if tag_type == "FRIENDLY":
+            sections = ("npcs", "items")
+            use_entity = True
+        else:
+            sections = ({"ENEMY": "npcs", "LOOT": "items", "PICK": "objects"}[tag_type],)
+            use_entity = False
+        translated = self._resolve_entity_ref(
+            name.strip(), sections, file=file, line_no=line_no,
+            context=f"bracket:{tag_type}", use_translate_entity=use_entity,
+        )
+        return "[" + prefix + translated + reset + "]"
+
     def _inject_ids_from_command(self, command_prefix: str, visible_text: str, store: PlaceholderStore, *, file: str, line_no: int) -> str:
         result = visible_text
         for section, pattern in COMMAND_ID_PATTERNS:
@@ -1319,6 +1345,18 @@ class GuideTranslator:
                 output.append(texture.group(0))
                 pos = texture.end()
                 continue
+
+            # Corchetes con tag de entidad ([|cRXP_LOOT_X|r]): unidad protegida.
+            # Se resuelve el nombre con la DB y los corchetes quedan intactos;
+            # nunca pasan por traducción libre (que se comía los ']').
+            if text[pos] == "[":
+                close = text.find("]", pos + 1)
+                inner = text[pos + 1:close] if close != -1 else ""
+                if close != -1 and 0 < len(inner) <= 130 and "|cRXP_" in inner and "\n" not in inner:
+                    flush_plain()
+                    output.append(self._resolve_bracket_unit(inner, file=file, line_no=line_no))
+                    pos = close + 1
+                    continue
 
             # Enlaces: literal
             link = LINK_RE.match(text, pos)
@@ -1515,6 +1553,10 @@ class GuideTranslator:
         # ── Líneas con >> (comando >> texto visible) ──
         if ">>" in line:
             prefix, visible = line.split(">>", 1)
+            # El cuerpo de .macro y los comandos de barra (/sit, /cast ...) son
+            # CÓDIGO que ejecuta el juego: traducirlos rompe su funcionamiento.
+            if re.match(r"\s*\.\s*macro\b", prefix, re.IGNORECASE) or visible.lstrip().startswith("/"):
+                return line
             visible_text, conditional = self._split_conditional(visible)
             translated = self.translate_visible_text(
                 visible_text, command_prefix=prefix, file=file, line_no=line_no
@@ -1536,6 +1578,13 @@ class GuideTranslator:
         # ── Líneas con -- (comentario visible) ──
         if stripped.startswith("--"):
             content = stripped[2:]
+            # Comentarios que son código deshabilitado (#directivas, .comandos,
+            # pasos, condicionales): se dejan intactos. Solo se traduce la prosa.
+            probe = content.lstrip()
+            if (probe.startswith(("#", ".", "+"))
+                    or "<<" in content
+                    or re.match(r"^[A-Za-z_][\w.]*\s*=", probe)):
+                return line
             visible_text, conditional = self._split_conditional(content)
             translated = self.translate_visible_text(
                 visible_text, command_prefix="", file=file, line_no=line_no
