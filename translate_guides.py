@@ -971,6 +971,13 @@ class DescriptionTranslator:
         # en inglés como "traducido", dejando la guía en inglés para siempre).
         for _k in [k for k, v in self.cache.items() if str(v) == str(k)]:
             del self.cache[_k]
+        # Diccionario base empaquetado (database/descriptions_<locale>.json):
+        # traducciones curadas del texto de guías, sin depender de la red.
+        # La base MANDA sobre la caché: una caché vieja con traducciones a
+        # medias (de fallos de red anteriores) no debe pisar la base curada.
+        _base = load_json(DATABASE_DIR / f"descriptions_{locale}.json", {})
+        if isinstance(_base, dict) and _base:
+            self.cache.update(_base)
 
         self.google = None
         self.mymemory = None
