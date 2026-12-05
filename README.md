@@ -14,6 +14,7 @@ Traduce:
 - Nombres de NPCs, objetos, items, misiones y spells cuando existe ID o dato fiable.
 - Interfaz/localización del addon RXPGuides usando `locale/esES.lua` y strings extraídos.
 - 9 locales configurados: `esES`, `esMX`, `ptBR`, `deDE`, `frFR`, `ruRU`, `koKR`, `zhCN`, `zhTW`.
+- Reparación automática de la instalación del addon (`fix_addon_guides.py`): tras traducir, deja las guías visibles en juego aunque el addon se haya actualizado (habilita RXPGuides en `AddOns.txt`, evita que los packs `lang/Guides-*` pisen tus guías y quita el auto-descarte por idioma).
 
 Protege / no traduce:
 
@@ -108,6 +109,7 @@ translate_guides.py            # Motor principal de traducción
 build_database.py              # Construye DB local
 validate_output.py             # Valida salida traducida
 translate_addon_interface.py   # Traduce interfaz RXPGuides
+fix_addon_guides.py          # Deja visibles las guías traducidas en juego
 locales_config.py              # Idiomas soportados
 RXP_Guide_Translator_ES.html   # UI HTML embebida
 requirements.txt               # Dependencias Python

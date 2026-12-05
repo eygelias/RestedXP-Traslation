@@ -60,6 +60,8 @@ class Bridge(QObject):
         self.translating = False
         self.stop_requested = False
         self.ui_lang = "esES"
+        self.addon_dir = ""
+        self.base_input_dir = None
         self._config_file = WORK_DIR / "config.json"
         self._load_config()
 
@@ -93,6 +95,8 @@ class Bridge(QObject):
                     self.selected_files = [str(p) for p in cfg["selected_files"] if p]
                 if cfg.get("base_input_dir"):
                     self.base_input_dir = cfg["base_input_dir"]
+                if cfg.get("addon_dir"):
+                    self.addon_dir = cfg["addon_dir"]
         except Exception:
             pass
 
@@ -103,6 +107,7 @@ class Bridge(QObject):
                 "output_dir": self.output_dir,
                 "selected_files": list(self.selected_files),
                 "base_input_dir": self.base_input_dir,
+                "addon_dir": getattr(self, "addon_dir", ""),
             }
             with open(self._config_file, 'w', encoding='utf-8') as f:
                 json.dump(cfg, f, ensure_ascii=False, indent=2)
@@ -170,12 +175,67 @@ class Bridge(QObject):
         folder = QFileDialog.getExistingDirectory(self.window, "Seleccionar carpeta del addon RXPGuides")
         if folder:
             self.addon_dir = folder
+            self._save_config()
             return json.dumps({"dir": folder})
         return json.dumps({"dir": getattr(self, 'addon_dir', '')})
 
     @pyqtSlot()
     def open_output_folder(self):
         os.startfile(self.output_dir)
+
+    @pyqtSlot(result=str)
+    def fix_addon_guides(self):
+        """Repara la instalación del addon para que las guías traducidas aparezcan."""
+        if self.translating:
+            self._log(self._msg("busy"))
+            return '{"status":"busy"}'
+        target = getattr(self, "addon_dir", "") or getattr(self, "base_input_dir", "")
+        if not target and self.selected_files:
+            target = str(Path(self.selected_files[0]).parent)
+        if not target:
+            self._log("⚠ Selecciona la carpeta del addon RXPGuides (o guías) primero")
+            return '{"status":"error"}'
+        self.translating = True
+        self.js_loading.emit("start")
+        threading.Thread(target=self._fix_addon_worker, args=(target,), daemon=True).start()
+        return '{"status":"started"}'
+
+    def _fix_addon_worker(self, target):
+        try:
+            from fix_addon_guides import repair_from_any_path
+            repair_from_any_path(Path(target), log=self._log)
+        except Exception as e:
+            self._log(f"❌ Error reparando el addon: {e}")
+        finally:
+            self.translating = False
+            self.js_loading.emit("stop")
+
+    def _auto_fix_after_translate(self):
+        """Tras traducir, repara el addon si la ruta apunta a una instalación real."""
+        try:
+            from fix_addon_guides import find_addon_root, find_wow_root, repair_addon
+        except Exception:
+            return
+        candidates = []
+        if getattr(self, "addon_dir", ""):
+            candidates.append(Path(self.addon_dir))
+        if getattr(self, "base_input_dir", ""):
+            candidates.append(Path(self.base_input_dir))
+        for p in list(self.selected_files)[:3]:
+            candidates.append(Path(p))
+        addon = None
+        for c in candidates:
+            addon = find_addon_root(c)
+            if addon:
+                break
+        if not addon:
+            return
+        # Solo si parece un cliente real (tiene WTF al lado de Interface)
+        if not find_wow_root(addon):
+            self._log("ℹ Ruta de guías fuera del cliente — omite la reparación automática del addon")
+            return
+        self._log("🔧 Auto-reparación del addon (para que las guías aparezcan en juego)…")
+        repair_addon(addon, log=self._log)
 
     @pyqtSlot()
     def close_app(self):
@@ -387,6 +447,7 @@ class Bridge(QObject):
             else:
                 checkpoint.finish()
                 self._log(f"✅ ¡{len(self.selected_files)} guías traducidas al {locale}!")
+                self._auto_fix_after_translate()
             self._update_progress(100, self._msg("done"))
             
         except Exception as e:
@@ -785,6 +846,10 @@ class MainWindow(QMainWindow):
             safe = label.replace("\\", "\\\\").replace("'", "\\'")
             self._run_js(f"document.getElementById('guidePath').textContent = '{safe}';")
             self.bridge._log(f"📁 Selección restaurada: {len(sel)} guía(s)")
+        addon_dir = getattr(self.bridge, "addon_dir", "") or ""
+        if addon_dir:
+            safe = addon_dir.replace("\\", "\\\\").replace("'", "\\'")
+            self._run_js(f"document.getElementById('addonPath').textContent = '{safe}';")
         try:
             import translate_guides as tg
             if (tg.CACHE_DIR / "translation_checkpoint.json").exists():
