@@ -37,6 +37,7 @@ from locales_config import (
     SUPPORTED_LOCALES, DEFAULT_LOCALE,
     get_google_target, get_output_suffix, get_locale_config,
 )
+from mt_engines import MachineTranslator
 
 import sys
 if getattr(sys, 'frozen', False):
@@ -979,23 +980,14 @@ class DescriptionTranslator:
         if isinstance(_base, dict) and _base:
             self.cache.update(_base)
 
-        self.google = None
-        self.mymemory = None
-
-        if USE_GOOGLE_TRANSLATOR and GoogleTranslator is not None:
+        self.mt = None
+        if USE_GOOGLE_TRANSLATOR or USE_MYMEMORY_FALLBACK:
             try:
-                self.google = GoogleTranslator(source="en", target=self.google_target)
+                self.mt = MachineTranslator(locale)
             except Exception:
-                self.google = None
+                self.mt = None
 
-        if USE_MYMEMORY_FALLBACK and MyMemoryTranslator is not None:
-            try:
-                mymemory_target = f"{self.locale[:2]}-{self.locale[2:]}"
-                self.mymemory = MyMemoryTranslator(source="en-US", target=mymemory_target)
-            except Exception:
-                self.mymemory = None
-
-        self.stats = {"cache": 0, "google": 0, "mymemory": 0, "rules": 0, "unchanged": 0}
+        self.stats = {"cache": 0, "mt": 0, "google": 0, "mymemory": 0, "rules": 0, "unchanged": 0}
         # Seguridad para los 8 hilos de traducción: la caché se muta con lock
         # y se persiste en lotes (guardar en cada línea rompía con 'dictionary
         # changed size during iteration' y relentecía todo).
@@ -1036,23 +1028,12 @@ class DescriptionTranslator:
         translated = None
         provider = "unchanged"
 
-        # La llamada de red se hace FUERA del lock para no frenar a los hilos.
-        if self.google is not None:
-            try:
-                translated = self.google.translate(text)
-                if translated:
-                    provider = "google"
-            except Exception:
-                translated = None
-
-        if not translated and self.mymemory is not None:
-            try:
-                time.sleep(0.15)
-                translated = self.mymemory.translate(text)
-                if translated:
-                    provider = "mymemory"
-            except Exception:
-                translated = None
+        # Cadena multi-motor FUERA del lock (no frena a los hilos):
+        # translators (bing/google/yandex/reverso/argos/…) → LibreTranslate → MyMemory.
+        if self.mt is not None:
+            translated = self.mt.translate(text)
+            if translated:
+                provider = "mt"
 
         if not translated:
             translated = self.fallback(text)
@@ -1732,7 +1713,7 @@ def main() -> int:
                 print(
                     f"\r  Líneas: {line_no}/{len(lines)} | "
                     f"Caché: {descriptions.stats['cache']} | "
-                    f"Google: {descriptions.stats['google']} | "
+                    f"MT: {descriptions.stats['mt']} | "
                     f"Reglas: {descriptions.stats['rules']}",
                     end="", flush=True,
                 )

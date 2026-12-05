@@ -359,7 +359,7 @@ class Bridge(QObject):
                         done_lines += 1
                         if done_lines % 50 == 0 or done_lines == total_lines:
                             pct = int(done_lines / max(total_lines, 1) * 100)
-                            stats = f"Procesando {len(self.selected_files)} guías | Google: {descriptions.stats['google']} | Caché: {descriptions.stats['cache']}"
+                            stats = f"Procesando {len(self.selected_files)} guías | MT: {descriptions.stats.get('mt', 0)} | Caché: {descriptions.stats['cache']}"
                             self._update_progress(pct, stats)
 
                 if buffer:

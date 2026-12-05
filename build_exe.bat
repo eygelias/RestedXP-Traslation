@@ -29,6 +29,8 @@ pyinstaller --noconfirm --onedir --windowed --name "RXP_Translator_V6" ^
     --hidden-import "deep_translator" ^
     --hidden-import "deep_translator.google" ^
     --hidden-import "deep_translator.mymemory" ^
+    --collect-all "translators" ^
+    --collect-submodules "js2py" ^
     app.py
 echo.
 
