@@ -14,7 +14,7 @@ Traduce:
 - Nombres de NPCs, objetos, items, misiones y spells cuando existe ID o dato fiable.
 - Interfaz/localización del addon RXPGuides usando `locale/esES.lua` y strings extraídos.
 - 9 locales configurados: `esES`, `esMX`, `ptBR`, `deDE`, `frFR`, `ruRU`, `koKR`, `zhCN`, `zhTW`.
-- Reparación automática de la instalación del addon (`fix_addon_guides.py`): tras traducir, deja las guías visibles en juego aunque el addon se haya actualizado (habilita RXPGuides en `AddOns.txt`, evita que los packs `lang/Guides-*` pisen tus guías y quita el auto-descarte por idioma).
+- **Desbloqueo de guías de terceros** (ver sección más abajo).
 
 Protege / no traduce:
 
@@ -23,6 +23,38 @@ Protege / no traduce:
 - IDs: `NPC::123`, `QuestID`, coordenadas, tags.
 - Códigos de color WoW: `|c...|r`.
 - Zonas dentro de `.goto`, `.zoneskip`, `.subzoneskip`, porque RestedXP las resuelve por nombre inglés o ID.
+
+## 🔓 Desbloqueo de guías de terceros
+
+RXPGuides trae un **bloqueo de idioma** que hace que el addon **ignore las guías que dejes en `Guides/`** (tus traducciones o guías de terceros) y cargue solo su pack oficial.
+
+**Síntoma típico:** copias tus `.lua` traducidos a `Interface/AddOns/RXPGuides/Guides/forever/`, abres el juego… y en el selector **no aparecen**. O aparecen en inglés / con los textos de RestedXP.
+
+### Los tres candados
+
+| # | Candado | Qué hace | Resultado |
+|---|---------|----------|-----------|
+| 1 | `enabledLocale[esXX] = true` | Cada guía empieza con `if RXP.enabledLocale[L] then return end` y **se auto-descarta** si tu idioma tiene pack oficial | Tus `.lua` ni se registran |
+| 2 | Packs `lang/Guides-*` | El addon carga `lang/Guides-esES/…` **después** de `Guides/` y **pisa** tus guías con las suyas | Ves la traducción de RestedXP, no la tuya |
+| 3 | `AddOns.txt` | Tras una actualización del addon a veces queda `RXPGuides: disabled` | El addon ni carga |
+
+### El desbloqueo
+
+El botón **🔧 Reparar** (y la auto-reparación que se dispara al terminar una traducción) **levanta los tres candados**:
+
+1. Habilita `RXPGuides` en `AddOns.txt` de todos los personajes.
+2. Comenta las líneas `lang/Guides-*/GuideList*.xml` del TOC (los packs dejan de pisar).
+3. Pone `enabledLocale` en `false` y elimina el auto-descarte por idioma de los `.lua` de `Guides/`.
+
+Después de eso, **tus guías y las de terceros se cargan de verdad**. Es un desbloqueo del addon para que acepte contenido personalizado: no cambia la licencia de RestedXP ni te da guías de pago que no tuvieras.
+
+### Cuándo usarlo
+
+- Después de **traducir** (se aplica solo si la ruta apunta a una instalación real del cliente).
+- Después de **actualizar RXPGuides** (vuelve a dejar todo bloqueado): abre el programa, selecciona la carpeta del addon y pulsa **🔧 Reparar**.
+- Si de repente las guías dejan de verse en el juego: mismo botón.
+
+Entra al juego y usa `/reload` (o reinicia el cliente) para ver los cambios.
 
 ## Cómo funciona por dentro
 

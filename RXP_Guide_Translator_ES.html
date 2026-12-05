@@ -666,6 +666,17 @@
             s6h: "☑️ ¿Qué significan las casillas?", s6li: ["<strong>NPCs/Enemigos:</strong> Nombres de personajes y monstruos.","<strong>Items:</strong> Objetos, armas y armaduras.","<strong>Objetos mundo:</strong> Cofres, plantas, minerales.","<strong>Misiones:</strong> Nombres de misiones/quests.","<strong>Zonas:</strong> Regiones del mapa.","<strong>Subzonas:</strong> Pueblos, cuevas, edificios.","<strong>Instrucciones:</strong> Texto de las instrucciones de la guía.","<strong>Habilidades:</strong> Hechizos y habilidades."],
             s7h: "🔍 ¿Qué hace Validar?", s7p: 'Revisa que la guía traducida no tenga errores de formato. Si dice "OK", la guía es segura de usar en el juego.',
             s8h: "⚠️ Cosas importantes", s8li: ["Necesita <strong>conexión a internet</strong> para traducir texto libre (usa Google Translate).","La primera vez puede ser lenta. Después las traducciones se guardan en caché y es más rápido.","Algunos nombres pueden quedar en inglés si no están en la base de datos. Esto es normal.","Siempre haz una <strong>copia de seguridad</strong> de tus guías originales."],
+            s9h: "🔓 Desbloqueo de guías de terceros",
+            s9p: "RXPGuides trae un <strong>bloqueo de idioma</strong>: si tu cliente está en español (u otro idioma con pack oficial), el addon <strong>ignora</strong> las guías que dejes en <code>Guides/</code> y solo carga su traducción oficial. Por eso tus guías traducidas o las de terceros <strong>no aparecen</strong> en el selector.",
+            s9p2: "El botón <strong>🔧 Reparar</strong> (y la auto-reparación al traducir) levanta ese bloqueo y deja el addon listo para aceptar contenido personalizado.",
+            s9li: [
+                '<strong>Candado 1 — auto-descarte:</strong> cada .lua se salta solo si tu idioma está en <code>enabledLocale</code>.',
+                '<strong>Candado 2 — packs de idioma:</strong> <code>lang/Guides-*</code> se cargan después y pisan tus guías.',
+                '<strong>Candado 3 — AddOns.txt:</strong> tras updates, a veces el addon queda deshabilitado.',
+                '<strong>Desbloqueo:</strong> el botón 🔧 Reparar quita los tres de una vez.',
+                '<strong>¿Cuándo?</strong> Tras traducir, tras actualizar RXPGuides, o si de repente las guías dejan de verse.',
+                '<strong>Después:</strong> entra al juego y usa /reload.'
+            ],
             close: "Cerrar"
         },
         en: {
@@ -678,6 +689,17 @@
             s6h: "☑️ What do the checkboxes mean?", s6li: ["<strong>NPCs/Enemies:</strong> Character and monster names.","<strong>Items:</strong> Objects, weapons and armor.","<strong>World Objects:</strong> Chests, plants, minerals.","<strong>Quests:</strong> Quest/mission names.","<strong>Zones:</strong> Map regions.","<strong>Subzones:</strong> Towns, caves, buildings.","<strong>Instructions:</strong> Guide instruction text.","<strong>Skills:</strong> Spells and abilities."],
             s7h: "🔍 What does Validate do?", s7p: 'Checks that the translated guide has no format errors. If it says "OK", the guide is safe to use in the game.',
             s8h: "⚠️ Important things", s8li: ["Needs <strong>internet connection</strong> to translate free text (uses Google Translate).","First time may be slow. After that, translations are cached and much faster.","Some names may stay in English if not in the database. This is normal.","Always <strong>back up</strong> your original guides."],
+            s9h: "🔓 Third-party guide unlock",
+            s9p: "RXPGuides has a <strong>language lock</strong>: if your client is in a language with an official pack, the addon <strong>ignores</strong> guides you put in <code>Guides/</code> and only loads its own translations. That is why your translated or third-party guides <strong>do not show up</strong>.",
+            s9p2: "The <strong>🔧 Repair</strong> button (and auto-repair after translating) lifts that lock so the addon accepts custom content.",
+            s9li: [
+                '<strong>Lock 1 — self-skip:</strong> each .lua returns early if your locale is in <code>enabledLocale</code>.',
+                '<strong>Lock 2 — language packs:</strong> <code>lang/Guides-*</code> load later and overwrite yours.',
+                '<strong>Lock 3 — AddOns.txt:</strong> after updates the addon may be disabled.',
+                '<strong>Unlock:</strong> the 🔧 Repair button removes all three at once.',
+                '<strong>When?</strong> After translating, after updating RXPGuides, or if guides suddenly disappear.',
+                '<strong>Then:</strong> enter the game and /reload.'
+            ],
             close: "Close"
         },
         pt: {
@@ -689,6 +711,8 @@
             s6h: "☑️ O que significam as caixas?", s6li: ["<strong>NPCs/Inimigos:</strong> Nomes de personagens e monstros.","<strong>Itens:</strong> Objetos, armas e armaduras.","<strong>Objetos mundo:</strong> Baús, plantas, minerais.","<strong>Missões:</strong> Nomes de missões.","<strong>Zonas:</strong> Regiões do mapa.","<strong>Subzonas:</strong> Vilas, cavernas, edifícios.","<strong>Instruções:</strong> Texto das instruções da guia.","<strong>Habilidades:</strong> Feitiços e habilidades."],
             s7h: "🔍 O que faz Validar?", s7p: 'Verifica se a guia traduzida não tem erros de formato. Se diz "OK", é segura para usar.',
             s8h: "⚠️ Importante", s8li: ["Precisa de <strong>internet</strong> para traduzir texto livre (usa Google Translate).","A primeira vez pode ser lenta. Depois fica mais rápida com o cache.","Alguns nomes podem ficar em inglês. Isso é normal.","Sempre faça <strong>backup</strong> das guias originais."],
+            s9h: "🔓 Desbloqueio de guias de terceiros",
+            s9p: "O addon ignora guias em Guides/ quando há pack de idioma ativo. Use 🔧 Reparar para desbloquear e depois /reload.",
             close: "Fechar"
         },
         de: {
@@ -700,6 +724,8 @@
             s6h: "☑️ Was bedeuten die Checkboxen?", s6li: ["<strong>NPCs/Feinde:</strong> Charakter- und Monsternamen.","<strong>Gegenstände:</strong> Objekte, Waffen, Rüstungen.","<strong>Weltobjekte:</strong> Truhen, Pflanzen, Mineralien.","<strong>Quests:</strong> Questnamen.","<strong>Zonen:</strong> Kartenregionen.","<strong>Teilzonen:</strong> Städte, Höhlen, Gebäude.","<strong>Anweisungen:</strong> Guide-Text.","<strong>Fähigkeiten:</strong> Zauber und Fähigkeiten."],
             s7h: "🔍 Was macht Validieren?", s7p: 'Prüft ob der übersetzte Guide Formatfehler hat. "OK" = sicher zu benutzen.',
             s8h: "⚠️ Wichtig", s8li: ["Braucht <strong>Internet</strong> für freien Text (Google Translate).","Beim ersten Mal langsam. Danach schneller durch Cache.","Manche Namen bleiben auf Englisch. Das ist normal.","Immer <strong>Backup</strong> der Originale machen."],
+            s9h: "🔓 Freischalten von Dritt-Guides",
+            s9p: "Das Addon ignoriert Guides in Guides/, wenn ein Sprachpaket aktiv ist. Nutze 🔧 Reparieren und dann /reload.",
             close: "Schließen"
         },
         fr: {
@@ -711,6 +737,8 @@
             s6h: "☑️ Que signifient les cases ?", s6li: ["<strong>PNJ/Ennemis :</strong> Noms de personnages.","<strong>Objets :</strong> Armes et armures.","<strong>Objets monde :</strong> Coffres, plantes.","<strong>Quêtes :</strong> Noms de quêtes.","<strong>Zones :</strong> Régions de la carte.","<strong>Sous-zones :</strong> Villes, grottes.","<strong>Instructions :</strong> Texte du guide.","<strong>Compétences :</strong> Sorts et capacités."],
             s7h: "🔍 Que fait Valider ?", s7p: 'Vérifie les erreurs de format. "OK" = sûr à utiliser.',
             s8h: "⚠️ Important", s8li: ["Besoin d'<strong>internet</strong> pour le texte libre (Google Translate).","La première fois est lente. Ensuite plus rapide avec le cache.","Certains noms restent en anglais. C'est normal.","Toujours <strong>sauvegarder</strong> les originaux."],
+            s9h: "🔓 Déblocage des guides tiers",
+            s9p: "L'addon ignore les guides dans Guides/ si un pack de langue est actif. Utilisez 🔧 Réparer puis /reload.",
             close: "Fermer"
         },
         ru: {
@@ -722,6 +750,8 @@
             s6h: "☑️ Что означают галочки?", s6li: ["<strong>NPC/Враги:</strong> Имена персонажей и монстров.","<strong>Предметы:</strong> Оружие и броня.","<strong>Объекты мира:</strong> Сундуки, растения.","<strong>Задания:</strong> Названия заданий.","<strong>Зоны:</strong> Регионы карты.","<strong>Подзоны:</strong> Города, пещеры.","<strong>Инструкции:</strong> Текст гайда.","<strong>Навыки:</strong> Заклинания и способности."],
             s7h: "🔍 Что делает Проверить?", s7p: 'Проверяет формат. "OK" = безопасно использовать.',
             s8h: "⚠️ Важно", s8li: ["Нужен <strong>интернет</strong> для свободного текста (Google Translate).","Первый раз медленно. Потом быстрее с кэшем.","Некоторые имена остаются на английском. Это нормально.","Всегда делайте <strong>резервную копию</strong>."],
+            s9h: "🔓 Разблокировка сторонних гайдов",
+            s9p: "Аддон игнорирует гайды в Guides/ при наличии языкового пакета. Нажмите 🔧 Исправить и сделайте /reload.",
             close: "Закрыть"
         },
         ko: {
@@ -733,6 +763,8 @@
             s6h: "☑️ 체크박스는 무엇을 의미하나요?", s6li: ["<strong>NPC/적:</strong> 캐릭터와 몬스터 이름.","<strong>아이템:</strong> 무기와 방어구.","<strong>월드 오브젝트:</strong> 상자, 식물.","<strong>퀘스트:</strong> 퀘스트 이름.","<strong>지역:</strong> 지도 영역.","<strong>하위 지역:</strong> 마을, 동굴.","<strong>지시사항:</strong> 가이드 텍스트.","<strong>스킬:</strong> 주문과 능력."],
             s7h: "🔍 검증은 무엇을 하나요?", s7p: '"OK"이면 형식 오류가 없어 안전합니다.',
             s8h: "⚠️ 중요", s8li: ["자유 텍스트 번역에 <strong>인터넷</strong>이 필요합니다.","처음엔 느리지만 캐시로 빨라집니다.","일부 이름은 영어로 남을 수 있습니다. 정상입니다.","항상 <strong>백업</strong>하세요."],
+            s9h: "🔓 서드파티 가이드 잠금 해제",
+            s9p: "언어 팩이 있으면 Guides/ 폴더의 가이드를 무시합니다. 🔧 수리를 누르고 /reload 하세요.",
             close: "닫기"
         },
         "zh-tw": {
@@ -744,6 +776,8 @@
             s6h: "☑️ 核取方塊的意義？", s6li: ["<strong>NPC/敵人：</strong>角色和怪物名稱。","<strong>物品：</strong>武器和裝備。","<strong>世界物件：</strong>寶箱、植物。","<strong>任務：</strong>任務名稱。","<strong>區域：</strong>地圖區域。","<strong>子區域：</strong>城鎮、洞穴。","<strong>指示：</strong>指南文字。","<strong>技能：</strong>法術和能力。"],
             s7h: "🔍 驗證做什麼？", s7p: '"OK" 表示格式正確，可以安全使用。',
             s8h: "⚠️ 重要事項", s8li: ["自由文字翻譯需要<strong>網路</strong>。","第一次較慢，之後會快取加速。","部分名稱可能保持英文，這是正常的。","請務必<strong>備份</strong>原始檔案。"],
+            s9h: "🔓 第三方指南解鎖",
+            s9p: "有語言包時會忽略 Guides/ 內的指南。請按 🔧 修復，然後 /reload。",
             close: "關閉"
         },
         "zh-cn": {
@@ -755,6 +789,8 @@
             s6h: "☑️ 复选框的含义？", s6li: ["<strong>NPC/敌人：</strong>角色和怪物名称。","<strong>物品：</strong>武器和装备。","<strong>世界对象：</strong>宝箱、植物。","<strong>任务：</strong>任务名称。","<strong>区域：</strong>地图区域。","<strong>子区域：</strong>城镇、洞穴。","<strong>指示：</strong>指南文字。","<strong>技能：</strong>法术和能力。"],
             s7h: "🔍 验证做什么？", s7p: '"OK" 表示格式正确，可以安全使用。',
             s8h: "⚠️ 重要事项", s8li: ["自由文字翻译需要<strong>网络</strong>。","第一次较慢，之后会缓存加速。","部分名称可能保持英文，这是正常的。","请务必<strong>备份</strong>原始文件。"],
+            s9h: "🔓 第三方指南解锁",
+            s9p: "有语言包时会忽略 Guides/ 内的指南。请点 🔧 修复，然后 /reload。",
             close: "关闭"
         }
     };
@@ -771,6 +807,13 @@
         html += `<div class="help-section"><h3>${h.s6h}</h3><ul>${h.s6li.map(i=>'<li>'+i+'</li>').join('')}</ul></div>`;
         html += `<div class="help-section"><h3>${h.s7h}</h3><p>${h.s7p}</p></div>`;
         html += `<div class="help-section"><h3>${h.s8h}</h3><ul>${h.s8li.map(i=>'<li>'+i+'</li>').join('')}</ul></div>`;
+        if (h.s9h) {
+            if (h.s9li) {
+                html += `<div class="help-section"><h3>${h.s9h}</h3><p>${h.s9p||''}</p><p>${h.s9p2||''}</p><ul>${h.s9li.map(i=>'<li>'+i+'</li>').join('')}</ul></div>`;
+            } else {
+                html += `<div class="help-section"><h3>${h.s9h}</h3><p>${h.s9p||''}</p></div>`;
+            }
+        }
         html += `<button class="help-close" onclick="toggleHelp()">${h.close}</button>`;
         document.getElementById('helpModalContent').innerHTML = html;
     }
