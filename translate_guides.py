@@ -735,7 +735,11 @@ class LocalDatabase:
         return self.sections.get(section, {}).get(str(entity_id))
 
     def _apply_client_names(self, locale: str) -> None:
-        """Sobrescribe nombres por ID con los extraídos de la caché del cliente."""
+        """Completa nombres con la caché del cliente SOLO donde falten.
+
+        Polestar (database/polestar_names.json horneado en la DB) es la fuente
+        principal de entidades; la caché local solo rellena huecos, nunca pisa.
+        """
         path = DATABASE_DIR / f"client_names_{locale}.json"
         if not path.exists():
             return
@@ -760,7 +764,7 @@ class LocalDatabase:
                     continue
                 key = by_id.get(cid)
                 name = str((info or {}).get("name") or "").strip()
-                if key and name:
+                if key and name and not str(self.sections[section][key].get(locale) or "").strip():
                     self.sections[section][key][locale] = name
                     self.sections[section][key][f"client_{locale}"] = True
                     applied += 1

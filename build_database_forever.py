@@ -164,6 +164,56 @@ def overlay_client_names(result: dict) -> int:
     return total
 
 
+POLESTAR_LOCALES = ("deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW")
+
+
+def overlay_polestar(result: dict) -> int:
+    """Polestar = fuente PRINCIPAL de entidades (datos de las tablas del cliente,
+    9 idiomas, extraídos de Polestar_Codex + Polestar_<locale>/Names.lua).
+    Sobrescribe nombres por ID y añade entidades que falten.
+    """
+    path = DATABASE_DIR / "polestar_names.json"
+    if not path.exists():
+        print("  (sin database/polestar_names.json — se omite Polestar)")
+        return 0
+    data = json.loads(path.read_text(encoding="utf-8"))
+    total = 0
+    for section in ("quests", "npcs", "items", "objects"):
+        rows = data.get(section) or {}
+        target = result.setdefault(section, {})
+        by_id = {
+            int(e["id"]): k for k, e in target.items()
+            if isinstance(e, dict) and isinstance(e.get("id"), int)
+        }
+        added = 0
+        for eid_str, names in rows.items():
+            try:
+                eid = int(eid_str)
+            except (TypeError, ValueError):
+                continue
+            en = str((names or {}).get("en") or "").strip()
+            key = by_id.get(eid)
+            if key is None:
+                if not en:
+                    continue  # sin nombre EN no se puede buscar por nombre
+                key = str(eid)
+                target[key] = {"id": eid, "source": "polestar"}
+                by_id[eid] = key
+                added += 1
+            entry = target[key]
+            if en:
+                entry["en"] = en
+            for loc in POLESTAR_LOCALES:
+                nm = str((names or {}).get(loc) or "").strip()
+                if nm:
+                    entry[loc] = nm
+            entry["polestar"] = True
+            total += 1
+        print(f"  {section}: {sum(1 for e in target.values() if isinstance(e, dict) and e.get('polestar'))}"
+              f" con nombre de Polestar (+{added} nuevas)")
+    return total
+
+
 def validate(result: dict) -> bool:
     problems = []
     for section, minimum in MINIMUM_EXPECTED.items():
@@ -228,11 +278,17 @@ def main() -> int:
     print(f"  Total NPCnames aplicados: {total_npcnames}")
     result["meta"]["npcnames_merged"] = total_npcnames
 
-    # ── Overlay del CLIENTE (máxima autoridad: lo que el juego muestra) ──
+    # ── Overlay del CLIENTE (nombres vistos en juego en este equipo) ──
     print(f"\n── Nombres reales del cliente (caché WDB) ──")
     total_client = overlay_client_names(result)
     print(f"  Total nombres de cliente aplicados: {total_client}")
     result["meta"]["client_names_merged"] = total_client
+
+    # ── POLESTAR = fuente principal de entidades (gana sobre todo lo anterior) ──
+    print(f"\n── Polestar: nombres oficiales del cliente en 9 idiomas ──")
+    total_polestar = overlay_polestar(result)
+    print(f"  Total nombres Polestar aplicados: {total_polestar}")
+    result["meta"]["polestar_merged"] = total_polestar
 
     if not validate(result):
         return 1
