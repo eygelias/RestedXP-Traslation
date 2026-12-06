@@ -4,6 +4,11 @@ Traductor local para guías de **RestedXP / RXPGuides**. Convierte guías `.lua`
 
 > Foco principal: traducir guías RestedXP.
 
+<p align="center">
+  <img src="docs/RXP_Translator_V6.gif" width="320" alt="Interfaz de RXP Translator V6" />
+</p>
+<p align="center"><sub>Interfaz de RXP Translator V6 — traducir, validar y <b>reparar</b> el addon.</sub></p>
+
 ## Qué hace
 
 RestedXP-Traslation V6 toma archivos de guía RestedXP y genera versiones traducidas sin romper comandos del addon.
