@@ -325,6 +325,14 @@ def load_json(path: Path, default):
 
 
 def save_json(path: Path, data) -> None:
+    # Garantiza que exista cache/ (u otra carpeta) antes de escribir.
+    # Sin esto, si el programa se ejecuta desde una carpeta sin cache/
+    # (p. ej. Documents/RXP_Translator_V6) petaba con:
+    #   FileNotFoundError: cache/descriptions_esMX.json
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass
     path.write_text(
         json.dumps(data, ensure_ascii=False, indent=2, sort_keys=False),
         encoding="utf-8",

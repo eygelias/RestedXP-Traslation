@@ -234,7 +234,7 @@ class Bridge(QObject):
         if not find_wow_root(addon):
             self._log("ℹ Ruta de guías fuera del cliente — omite la reparación automática del addon")
             return
-        self._log("🔧 Auto-reparación del addon (para que las guías aparezcan en juego)…")
+        self._log("🔧 Auto-crack del addon (para que las guías aparezcan en juego)…")
         repair_addon(addon, log=self._log)
 
     @pyqtSlot()
@@ -560,6 +560,8 @@ class Bridge(QObject):
             
             # Step 2: Setup translator
             import translate_guides as tg
+            # cache/ debe existir: DescriptionTranslator guarda ahí su JSON
+            tg.ensure_dirs()
             translator = tg.DescriptionTranslator(locale)
             
             # Load permanent database

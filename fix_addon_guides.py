@@ -219,7 +219,7 @@ def repair_addon(addon_path: Path, log: LogFn = None, guides_subdir: str = "Guid
             return summary
 
     summary["addon"] = str(addon_path)
-    _log(log, f"🔧 Reparando instalación: {addon_path}")
+    _log(log, f"🔧 Craqueando instalación: {addon_path}")
 
     # 1) AddOns.txt
     wow = find_wow_root(addon_path)
@@ -268,7 +268,7 @@ def repair_addon(addon_path: Path, log: LogFn = None, guides_subdir: str = "Guid
         f"locale {'sí' if summary['enabled_locale'] else 'ya ok'}, "
         f"{n} guía(s)"
     )
-    _log(log, "✅ Reparación aplicada — entra al juego y usa /reload")
+    _log(log, "✅ Crack aplicado — entra al juego y usa /reload")
     return summary
 
 

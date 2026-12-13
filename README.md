@@ -19,7 +19,7 @@ Traduce:
 - Nombres de NPCs, objetos, items, misiones y spells cuando existe ID o dato fiable.
 - Interfaz/localización del addon RXPGuides usando `locale/esES.lua` y strings extraídos.
 - 9 locales configurados: `esES`, `esMX`, `ptBR`, `deDE`, `frFR`, `ruRU`, `koKR`, `zhCN`, `zhTW`.
-- **Desbloqueo de guías de terceros** (ver sección más abajo).
+- **Crackear el addon** — desbloqueo de guías de terceros (ver sección más abajo).
 
 Protege / no traduce:
 
@@ -29,7 +29,7 @@ Protege / no traduce:
 - Códigos de color WoW: `|c...|r`.
 - Zonas dentro de `.goto`, `.zoneskip`, `.subzoneskip`, porque RestedXP las resuelve por nombre inglés o ID.
 
-## 🔓 Desbloqueo de guías de terceros
+## 🔓 Crackear el addon (Reparar / desbloqueo de guías de terceros)
 
 RXPGuides trae un **bloqueo de idioma** que hace que el addon **ignore las guías que dejes en `Guides/`** (tus traducciones o guías de terceros) y cargue solo su pack oficial.
 
@@ -43,20 +43,20 @@ RXPGuides trae un **bloqueo de idioma** que hace que el addon **ignore las guía
 | 2 | Packs `lang/Guides-*` | El addon carga `lang/Guides-esES/…` **después** de `Guides/` y **pisa** tus guías con las suyas | Ves la traducción de RestedXP, no la tuya |
 | 3 | `AddOns.txt` | Tras una actualización del addon a veces queda `RXPGuides: disabled` | El addon ni carga |
 
-### El desbloqueo
+### El crack
 
-El botón **🔧 Reparar** (y la auto-reparación que se dispara al terminar una traducción) **levanta los tres candados**:
+El botón **🔧 Crackear** (antes «Reparar»; y se aplica solo al terminar una traducción) **levanta los tres candados**:
 
 1. Habilita `RXPGuides` en `AddOns.txt` de todos los personajes.
 2. Comenta las líneas `lang/Guides-*/GuideList*.xml` del TOC (los packs dejan de pisar).
 3. Pone `enabledLocale` en `false` y elimina el auto-descarte por idioma de los `.lua` de `Guides/`.
 
-Después de eso, **tus guías y las de terceros se cargan de verdad**. Es un desbloqueo del addon para que acepte contenido personalizado: no cambia la licencia de RestedXP ni te da guías de pago que no tuvieras.
+Después de eso, **tus guías y las de terceros se cargan de verdad**. Es un crack del addon para que acepte contenido personalizado: no cambia la licencia de RestedXP ni te da guías de pago que no tuvieras.
 
 ### Cuándo usarlo
 
 - Después de **traducir** (se aplica solo si la ruta apunta a una instalación real del cliente).
-- Después de **actualizar RXPGuides** (vuelve a dejar todo bloqueado): abre el programa, selecciona la carpeta del addon y pulsa **🔧 Reparar**.
+- Después de **actualizar RXPGuides** (vuelve a dejar todo bloqueado): abre el programa, selecciona la carpeta del addon y pulsa **🔧 Crackear**.
 - Si de repente las guías dejan de verse en el juego: mismo botón.
 
 Entra al juego y usa `/reload` (o reinicia el cliente) para ver los cambios.
@@ -146,7 +146,7 @@ translate_guides.py            # Motor principal de traducción
 build_database.py              # Construye DB local
 validate_output.py             # Valida salida traducida
 translate_addon_interface.py   # Traduce interfaz RXPGuides
-fix_addon_guides.py          # Deja visibles las guías traducidas en juego
+fix_addon_guides.py          # Crackea el addon: deja visibles las guías traducidas
 locales_config.py              # Idiomas soportados
 RXP_Guide_Translator_ES.html   # UI HTML embebida
 requirements.txt               # Dependencias Python

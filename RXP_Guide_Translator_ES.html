@@ -570,7 +570,7 @@
                 <span class="file-input" id="addonPath" style="flex:1; font-size:11px;">[Seleccionar carpeta...]</span>
                 <button class="btn-standard" onclick="selectAddonFolder()" style="padding:4px 8px; font-size:11px; min-width:auto;"><span data-i18n="btn-addon-folder">📁</span></button>
                 <button class="btn-large" id="btnTranslateAddon" onclick="doTranslateAddon()" style="padding:4px 8px; font-size:11px; flex:0 0 auto; width:auto;"><span data-i18n="btn-translate-addon">🌐 Traducir</span></button>
-                <button class="btn-large" id="btnFixAddon" onclick="doFixAddon()" style="padding:4px 8px; font-size:11px; flex:0 0 auto; width:auto;" title="Hace que las guías traducidas aparezcan en el juego"><span data-i18n="btn-fix-addon">🔧 Reparar</span></button>
+                <button class="btn-large" id="btnFixAddon" onclick="doFixAddon()" style="padding:4px 8px; font-size:11px; flex:0 0 auto; width:auto;" title="Crackea el addon: quita el bloqueo para que las guías traducidas aparezcan"><span data-i18n="btn-fix-addon">🔧 Crackear</span></button>
             </div>
         </div>
 
@@ -668,12 +668,12 @@
             s8h: "⚠️ Cosas importantes", s8li: ["Necesita <strong>conexión a internet</strong> para traducir texto libre (usa Google Translate).","La primera vez puede ser lenta. Después las traducciones se guardan en caché y es más rápido.","Algunos nombres pueden quedar en inglés si no están en la base de datos. Esto es normal.","Siempre haz una <strong>copia de seguridad</strong> de tus guías originales."],
             s9h: "🔓 Desbloqueo de guías de terceros",
             s9p: "RXPGuides trae un <strong>bloqueo de idioma</strong>: si tu cliente está en español (u otro idioma con pack oficial), el addon <strong>ignora</strong> las guías que dejes en <code>Guides/</code> y solo carga su traducción oficial. Por eso tus guías traducidas o las de terceros <strong>no aparecen</strong> en el selector.",
-            s9p2: "El botón <strong>🔧 Reparar</strong> (y la auto-reparación al traducir) levanta ese bloqueo y deja el addon listo para aceptar contenido personalizado.",
+            s9p2: "El botón <strong>🔧 Crackear</strong> (antes llamado Reparar, y se aplica solo al traducir) levanta ese bloqueo y deja el addon listo para aceptar contenido personalizado.",
             s9li: [
                 '<strong>Candado 1 — auto-descarte:</strong> cada .lua se salta solo si tu idioma está en <code>enabledLocale</code>.',
                 '<strong>Candado 2 — packs de idioma:</strong> <code>lang/Guides-*</code> se cargan después y pisan tus guías.',
                 '<strong>Candado 3 — AddOns.txt:</strong> tras updates, a veces el addon queda deshabilitado.',
-                '<strong>Desbloqueo:</strong> el botón 🔧 Reparar quita los tres de una vez.',
+                '<strong>Crackear:</strong> el botón 🔧 Crackear quita los tres candados de una vez.',
                 '<strong>¿Cuándo?</strong> Tras traducir, tras actualizar RXPGuides, o si de repente las guías dejan de verse.',
                 '<strong>Después:</strong> entra al juego y usa /reload.'
             ],
@@ -691,12 +691,12 @@
             s8h: "⚠️ Important things", s8li: ["Needs <strong>internet connection</strong> to translate free text (uses Google Translate).","First time may be slow. After that, translations are cached and much faster.","Some names may stay in English if not in the database. This is normal.","Always <strong>back up</strong> your original guides."],
             s9h: "🔓 Third-party guide unlock",
             s9p: "RXPGuides has a <strong>language lock</strong>: if your client is in a language with an official pack, the addon <strong>ignores</strong> guides you put in <code>Guides/</code> and only loads its own translations. That is why your translated or third-party guides <strong>do not show up</strong>.",
-            s9p2: "The <strong>🔧 Repair</strong> button (and auto-repair after translating) lifts that lock so the addon accepts custom content.",
+            s9p2: "The <strong>🔧 Crack</strong> button (formerly Repair, and it runs automatically after translating) lifts that lock so the addon accepts custom content.",
             s9li: [
                 '<strong>Lock 1 — self-skip:</strong> each .lua returns early if your locale is in <code>enabledLocale</code>.',
                 '<strong>Lock 2 — language packs:</strong> <code>lang/Guides-*</code> load later and overwrite yours.',
                 '<strong>Lock 3 — AddOns.txt:</strong> after updates the addon may be disabled.',
-                '<strong>Unlock:</strong> the 🔧 Repair button removes all three at once.',
+                '<strong>Crack:</strong> the 🔧 Crack button removes all three locks at once.',
                 '<strong>When?</strong> After translating, after updating RXPGuides, or if guides suddenly disappear.',
                 '<strong>Then:</strong> enter the game and /reload.'
             ],
@@ -712,7 +712,7 @@
             s7h: "🔍 O que faz Validar?", s7p: 'Verifica se a guia traduzida não tem erros de formato. Se diz "OK", é segura para usar.',
             s8h: "⚠️ Importante", s8li: ["Precisa de <strong>internet</strong> para traduzir texto livre (usa Google Translate).","A primeira vez pode ser lenta. Depois fica mais rápida com o cache.","Alguns nomes podem ficar em inglês. Isso é normal.","Sempre faça <strong>backup</strong> das guias originais."],
             s9h: "🔓 Desbloqueio de guias de terceiros",
-            s9p: "O addon ignora guias em Guides/ quando há pack de idioma ativo. Use 🔧 Reparar para desbloquear e depois /reload.",
+            s9p: "O addon ignora guias em Guides/ quando há pack de idioma ativo. Use 🔧 Crackear para destravar e depois /reload.",
             close: "Fechar"
         },
         de: {
@@ -725,7 +725,7 @@
             s7h: "🔍 Was macht Validieren?", s7p: 'Prüft ob der übersetzte Guide Formatfehler hat. "OK" = sicher zu benutzen.',
             s8h: "⚠️ Wichtig", s8li: ["Braucht <strong>Internet</strong> für freien Text (Google Translate).","Beim ersten Mal langsam. Danach schneller durch Cache.","Manche Namen bleiben auf Englisch. Das ist normal.","Immer <strong>Backup</strong> der Originale machen."],
             s9h: "🔓 Freischalten von Dritt-Guides",
-            s9p: "Das Addon ignoriert Guides in Guides/, wenn ein Sprachpaket aktiv ist. Nutze 🔧 Reparieren und dann /reload.",
+            s9p: "Das Addon ignoriert Guides in Guides/, wenn ein Sprachpaket aktiv ist. Nutze 🔧 Cracken und dann /reload.",
             close: "Schließen"
         },
         fr: {
@@ -738,7 +738,7 @@
             s7h: "🔍 Que fait Valider ?", s7p: 'Vérifie les erreurs de format. "OK" = sûr à utiliser.',
             s8h: "⚠️ Important", s8li: ["Besoin d'<strong>internet</strong> pour le texte libre (Google Translate).","La première fois est lente. Ensuite plus rapide avec le cache.","Certains noms restent en anglais. C'est normal.","Toujours <strong>sauvegarder</strong> les originaux."],
             s9h: "🔓 Déblocage des guides tiers",
-            s9p: "L'addon ignore les guides dans Guides/ si un pack de langue est actif. Utilisez 🔧 Réparer puis /reload.",
+            s9p: "L'addon ignore les guides dans Guides/ si un pack de langue est actif. Utilisez 🔧 Cracker puis /reload.",
             close: "Fermer"
         },
         ru: {
@@ -751,7 +751,7 @@
             s7h: "🔍 Что делает Проверить?", s7p: 'Проверяет формат. "OK" = безопасно использовать.',
             s8h: "⚠️ Важно", s8li: ["Нужен <strong>интернет</strong> для свободного текста (Google Translate).","Первый раз медленно. Потом быстрее с кэшем.","Некоторые имена остаются на английском. Это нормально.","Всегда делайте <strong>резервную копию</strong>."],
             s9h: "🔓 Разблокировка сторонних гайдов",
-            s9p: "Аддон игнорирует гайды в Guides/ при наличии языкового пакета. Нажмите 🔧 Исправить и сделайте /reload.",
+            s9p: "Аддон игнорирует гайды в Guides/ при наличии языкового пакета. Нажмите 🔧 Взломать и сделайте /reload.",
             close: "Закрыть"
         },
         ko: {
@@ -777,7 +777,7 @@
             s7h: "🔍 驗證做什麼？", s7p: '"OK" 表示格式正確，可以安全使用。',
             s8h: "⚠️ 重要事項", s8li: ["自由文字翻譯需要<strong>網路</strong>。","第一次較慢，之後會快取加速。","部分名稱可能保持英文，這是正常的。","請務必<strong>備份</strong>原始檔案。"],
             s9h: "🔓 第三方指南解鎖",
-            s9p: "有語言包時會忽略 Guides/ 內的指南。請按 🔧 修復，然後 /reload。",
+            s9p: "有語言包時會忽略 Guides/ 內的指南。請按 🔧 破解，然後 /reload。",
             close: "關閉"
         },
         "zh-cn": {
@@ -790,7 +790,7 @@
             s7h: "🔍 验证做什么？", s7p: '"OK" 表示格式正确，可以安全使用。',
             s8h: "⚠️ 重要事项", s8li: ["自由文字翻译需要<strong>网络</strong>。","第一次较慢，之后会缓存加速。","部分名称可能保持英文，这是正常的。","请务必<strong>备份</strong>原始文件。"],
             s9h: "🔓 第三方指南解锁",
-            s9p: "有语言包时会忽略 Guides/ 内的指南。请点 🔧 修复，然后 /reload。",
+            s9p: "有语言包时会忽略 Guides/ 内的指南。请点 🔧 破解，然后 /reload。",
             close: "关闭"
         }
     };
@@ -993,7 +993,7 @@
             "btn-select-all": "✨ Seleccionar todo ✨", "btn-translate-action": "▶ Traducir",
             "btn-validate": "🔍 Validar", "log-title": "Log", "loading-text": "Procesando", "btn-stop": "⏹ Detener",
             "title-addon-interface": "INTERFAZ DEL ADDON", "lbl-addon-folder": "Addon RXPGuides:",
-            "btn-addon-folder": "📁 Carpeta", "btn-translate-addon": "🌐 Traducir Interfaz del Addon", "btn-fix-addon": "🔧 Reparar guías en el juego"
+            "btn-addon-folder": "📁 Carpeta", "btn-translate-addon": "🌐 Traducir Interfaz del Addon", "btn-fix-addon": "🔧 Crackear el addon"
         },
         en: {
             "lbl-guide": "Guide:", "lbl-output": "Output:", "btn-folder": "📁 Folder",
@@ -1004,7 +1004,7 @@
             "btn-select-all": "✨ Select All ✨", "btn-translate-action": "▶ Translate",
             "btn-validate": "🔍 Validate", "log-title": "Log", "loading-text": "Processing", "btn-stop": "⏹ Stop",
             "title-addon-interface": "ADDON INTERFACE", "lbl-addon-folder": "RXPGuides Addon:",
-            "btn-addon-folder": "📁 Folder", "btn-translate-addon": "🌐 Translate Addon Interface", "btn-fix-addon": "🔧 Fix guides in game"
+            "btn-addon-folder": "📁 Folder", "btn-translate-addon": "🌐 Translate Addon Interface", "btn-fix-addon": "🔧 Crack the addon"
         },
         pt: {
             "lbl-guide": "Guia:", "lbl-output": "Saída:", "btn-folder": "📁 Pasta",
@@ -1015,7 +1015,7 @@
             "btn-select-all": "✨ Selecionar tudo ✨", "btn-translate-action": "▶ Traduzir",
             "btn-validate": "🔍 Validar", "log-title": "Registro", "loading-text": "Processando", "btn-stop": "⏹ Parar",
             "title-addon-interface": "INTERFACE DO ADDON", "lbl-addon-folder": "Addon RXPGuides:",
-            "btn-addon-folder": "📁 Pasta", "btn-translate-addon": "🌐 Traduzir Interface do Addon", "btn-fix-addon": "🔧 Reparar guias no jogo"
+            "btn-addon-folder": "📁 Pasta", "btn-translate-addon": "🌐 Traduzir Interface do Addon", "btn-fix-addon": "🔧 Crackear o addon"
         },
         de: {
             "lbl-guide": "Guide:", "lbl-output": "Ausgabe:", "btn-folder": "📁 Ordner",
@@ -1026,7 +1026,7 @@
             "btn-select-all": "✨ Alles Auswählen ✨", "btn-translate-action": "▶ Übersetzen",
             "btn-validate": "🔍 Validieren", "log-title": "Protokoll", "loading-text": "Verarbeitung", "btn-stop": "⏹ Stopp",
             "title-addon-interface": "ADDON-OBERFLÄCHE", "lbl-addon-folder": "RXPGuides Addon:",
-            "btn-addon-folder": "📁 Ordner", "btn-translate-addon": "🌐 Addon-Oberfläche übersetzen", "btn-fix-addon": "🔧 Guides im Spiel reparieren"
+            "btn-addon-folder": "📁 Ordner", "btn-translate-addon": "🌐 Addon-Oberfläche übersetzen", "btn-fix-addon": "🔧 Addon cracken"
         },
         fr: {
             "lbl-guide": "Guide:", "lbl-output": "Sortie:", "btn-folder": "📁 Dossier",
@@ -1037,7 +1037,7 @@
             "btn-select-all": "✨ Tout Sélectionner ✨", "btn-translate-action": "▶ Traduire",
             "btn-validate": "🔍 Valider", "log-title": "Journal", "loading-text": "Traitement", "btn-stop": "⏹ Arrêter",
             "title-addon-interface": "INTERFACE DE L'ADDON", "lbl-addon-folder": "Addon RXPGuides:",
-            "btn-addon-folder": "📁 Dossier", "btn-translate-addon": "🌐 Traduire l'interface de l'addon", "btn-fix-addon": "🔧 Réparer les guides en jeu"
+            "btn-addon-folder": "📁 Dossier", "btn-translate-addon": "🌐 Traduire l'interface de l'addon", "btn-fix-addon": "🔧 Cracker l'addon"
         },
         ru: {
             "lbl-guide": "Гайд:", "lbl-output": "Вывод:", "btn-folder": "📁 Папка",
@@ -1048,7 +1048,7 @@
             "btn-select-all": "✨ Выбрать все ✨", "btn-translate-action": "▶ Перевести",
             "btn-validate": "🔍 Проверить", "log-title": "Журнал", "loading-text": "Обработка", "btn-stop": "⏹ Стоп",
             "title-addon-interface": "ИНТЕРФЕЙС АДДОНА", "lbl-addon-folder": "Аддон RXPGuides:",
-            "btn-addon-folder": "📁 Папка", "btn-translate-addon": "🌐 Перевести интерфейс аддона", "btn-fix-addon": "🔧 Исправить гайды в игре"
+            "btn-addon-folder": "📁 Папка", "btn-translate-addon": "🌐 Перевести интерфейс аддона", "btn-fix-addon": "🔧 Взломать аддон"
         },
         "zh-tw": {
             "lbl-guide": "指南:", "lbl-output": "輸出:", "btn-folder": "📁 資料夾",
@@ -1059,7 +1059,7 @@
             "btn-select-all": "✨ 全選 ✨", "btn-translate-action": "▶ 翻譯",
             "btn-validate": "🔍 驗證", "log-title": "日誌", "loading-text": "處理中", "btn-stop": "⏹ 停止",
             "title-addon-interface": "插件介面", "lbl-addon-folder": "RXPGuides 插件:",
-            "btn-addon-folder": "📁 資料夾", "btn-translate-addon": "🌐 翻譯插件介面", "btn-fix-addon": "🔧 修復遊戲內指南"
+            "btn-addon-folder": "📁 資料夾", "btn-translate-addon": "🌐 翻譯插件介面", "btn-fix-addon": "🔧 破解插件"
         },
         "zh-cn": {
             "lbl-guide": "指南:", "lbl-output": "输出:", "btn-folder": "📁 文件夹",
@@ -1070,7 +1070,7 @@
             "btn-select-all": "✨ 全选 ✨", "btn-translate-action": "▶ 翻译",
             "btn-validate": "🔍 验证", "log-title": "日志", "loading-text": "处理中", "btn-stop": "⏹ 停止",
             "title-addon-interface": "插件界面", "lbl-addon-folder": "RXPGuides 插件:",
-            "btn-addon-folder": "📁 文件夹", "btn-translate-addon": "🌐 翻译插件界面", "btn-fix-addon": "🔧 修复游戏内指南"
+            "btn-addon-folder": "📁 文件夹", "btn-translate-addon": "🌐 翻译插件界面", "btn-fix-addon": "🔧 破解插件"
         }
     };
 
