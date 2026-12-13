@@ -572,6 +572,11 @@
                 <button class="btn-large" id="btnTranslateAddon" onclick="doTranslateAddon()" style="padding:4px 8px; font-size:11px; flex:0 0 auto; width:auto;"><span data-i18n="btn-translate-addon">🌐 Traducir</span></button>
                 <button class="btn-large" id="btnFixAddon" onclick="doFixAddon()" style="padding:4px 8px; font-size:11px; flex:0 0 auto; width:auto;" title="Crackea el addon: quita el bloqueo para que las guías traducidas aparezcan"><span data-i18n="btn-fix-addon">🔧 Crackear</span></button>
             </div>
+            <div style="display: flex; gap: 4px; align-items: center; margin-top:4px;">
+                <span data-i18n="lbl-guides-folder" style="font-size:12px;">Guías:</span>
+                <span class="file-input" id="guidesPath" style="flex:1; font-size:11px;">[Carpeta de guías traducidas...]</span>
+                <button class="btn-standard" onclick="selectGuidesFolder()" style="padding:4px 8px; font-size:11px; min-width:auto;"><span data-i18n="btn-addon-folder">📁</span></button>
+            </div>
         </div>
 
         <!-- Loading indicator -->
@@ -942,6 +947,13 @@
         document.getElementById('btnTranslateAddon').classList.remove('active');
     }
 
+    async function selectGuidesFolder() {
+        if (!bridge) return;
+        const raw = await bridge.select_guides_folder();
+        const result = JSON.parse(raw);
+        if (result.dir) document.getElementById('guidesPath').textContent = result.dir;
+    }
+
     async function doFixAddon() {
         if (!bridge) return;
         document.getElementById('btnFixAddon').classList.add('active');
@@ -992,7 +1004,7 @@
             "chk-instructions": "Instrucciones", "chk-skills": "Habilidades",
             "btn-select-all": "✨ Seleccionar todo ✨", "btn-translate-action": "▶ Traducir",
             "btn-validate": "🔍 Validar", "log-title": "Log", "loading-text": "Procesando", "btn-stop": "⏹ Detener",
-            "title-addon-interface": "INTERFAZ DEL ADDON", "lbl-addon-folder": "Addon RXPGuides:",
+            "title-addon-interface": "INTERFAZ DEL ADDON", "lbl-addon-folder": "Addon RXPGuides:", "lbl-guides-folder": "Guías:",
             "btn-addon-folder": "📁 Carpeta", "btn-translate-addon": "🌐 Traducir Interfaz del Addon", "btn-fix-addon": "🔧 Crackear el addon"
         },
         en: {
@@ -1003,7 +1015,7 @@
             "chk-instructions": "Instructions", "chk-skills": "Skills",
             "btn-select-all": "✨ Select All ✨", "btn-translate-action": "▶ Translate",
             "btn-validate": "🔍 Validate", "log-title": "Log", "loading-text": "Processing", "btn-stop": "⏹ Stop",
-            "title-addon-interface": "ADDON INTERFACE", "lbl-addon-folder": "RXPGuides Addon:",
+            "title-addon-interface": "ADDON INTERFACE", "lbl-addon-folder": "RXPGuides Addon:", "lbl-guides-folder": "Guides:",
             "btn-addon-folder": "📁 Folder", "btn-translate-addon": "🌐 Translate Addon Interface", "btn-fix-addon": "🔧 Crack the addon"
         },
         pt: {
@@ -1014,7 +1026,7 @@
             "chk-instructions": "Instruções", "chk-skills": "Habilidades",
             "btn-select-all": "✨ Selecionar tudo ✨", "btn-translate-action": "▶ Traduzir",
             "btn-validate": "🔍 Validar", "log-title": "Registro", "loading-text": "Processando", "btn-stop": "⏹ Parar",
-            "title-addon-interface": "INTERFACE DO ADDON", "lbl-addon-folder": "Addon RXPGuides:",
+            "title-addon-interface": "INTERFACE DO ADDON", "lbl-addon-folder": "Addon RXPGuides:", "lbl-guides-folder": "Guias:",
             "btn-addon-folder": "📁 Pasta", "btn-translate-addon": "🌐 Traduzir Interface do Addon", "btn-fix-addon": "🔧 Crackear o addon"
         },
         de: {
@@ -1025,7 +1037,7 @@
             "chk-instructions": "Anweisungen", "chk-skills": "Fähigkeiten",
             "btn-select-all": "✨ Alles Auswählen ✨", "btn-translate-action": "▶ Übersetzen",
             "btn-validate": "🔍 Validieren", "log-title": "Protokoll", "loading-text": "Verarbeitung", "btn-stop": "⏹ Stopp",
-            "title-addon-interface": "ADDON-OBERFLÄCHE", "lbl-addon-folder": "RXPGuides Addon:",
+            "title-addon-interface": "ADDON-OBERFLÄCHE", "lbl-addon-folder": "RXPGuides Addon:", "lbl-guides-folder": "Guides:",
             "btn-addon-folder": "📁 Ordner", "btn-translate-addon": "🌐 Addon-Oberfläche übersetzen", "btn-fix-addon": "🔧 Addon cracken"
         },
         fr: {
@@ -1036,7 +1048,7 @@
             "chk-instructions": "Instructions", "chk-skills": "Compétences",
             "btn-select-all": "✨ Tout Sélectionner ✨", "btn-translate-action": "▶ Traduire",
             "btn-validate": "🔍 Valider", "log-title": "Journal", "loading-text": "Traitement", "btn-stop": "⏹ Arrêter",
-            "title-addon-interface": "INTERFACE DE L'ADDON", "lbl-addon-folder": "Addon RXPGuides:",
+            "title-addon-interface": "INTERFACE DE L'ADDON", "lbl-addon-folder": "Addon RXPGuides:", "lbl-guides-folder": "Guides:",
             "btn-addon-folder": "📁 Dossier", "btn-translate-addon": "🌐 Traduire l'interface de l'addon", "btn-fix-addon": "🔧 Cracker l'addon"
         },
         ru: {
@@ -1047,7 +1059,7 @@
             "chk-instructions": "Инструкции", "chk-skills": "Навыки",
             "btn-select-all": "✨ Выбрать все ✨", "btn-translate-action": "▶ Перевести",
             "btn-validate": "🔍 Проверить", "log-title": "Журнал", "loading-text": "Обработка", "btn-stop": "⏹ Стоп",
-            "title-addon-interface": "ИНТЕРФЕЙС АДДОНА", "lbl-addon-folder": "Аддон RXPGuides:",
+            "title-addon-interface": "ИНТЕРФЕЙС АДДОНА", "lbl-addon-folder": "Аддон RXPGuides:", "lbl-guides-folder": "Guides:",
             "btn-addon-folder": "📁 Папка", "btn-translate-addon": "🌐 Перевести интерфейс аддона", "btn-fix-addon": "🔧 Взломать аддон"
         },
         "zh-tw": {
@@ -1058,7 +1070,7 @@
             "chk-instructions": "指示", "chk-skills": "技能",
             "btn-select-all": "✨ 全選 ✨", "btn-translate-action": "▶ 翻譯",
             "btn-validate": "🔍 驗證", "log-title": "日誌", "loading-text": "處理中", "btn-stop": "⏹ 停止",
-            "title-addon-interface": "插件介面", "lbl-addon-folder": "RXPGuides 插件:",
+            "title-addon-interface": "插件介面", "lbl-addon-folder": "RXPGuides 插件:", "lbl-guides-folder": "Guides:",
             "btn-addon-folder": "📁 資料夾", "btn-translate-addon": "🌐 翻譯插件介面", "btn-fix-addon": "🔧 破解插件"
         },
         "zh-cn": {
@@ -1069,7 +1081,7 @@
             "chk-instructions": "指示", "chk-skills": "技能",
             "btn-select-all": "✨ 全选 ✨", "btn-translate-action": "▶ 翻译",
             "btn-validate": "🔍 验证", "log-title": "日志", "loading-text": "处理中", "btn-stop": "⏹ 停止",
-            "title-addon-interface": "插件界面", "lbl-addon-folder": "RXPGuides 插件:",
+            "title-addon-interface": "插件界面", "lbl-addon-folder": "RXPGuides 插件:", "lbl-guides-folder": "Guides:",
             "btn-addon-folder": "📁 文件夹", "btn-translate-addon": "🌐 翻译插件界面", "btn-fix-addon": "🔧 破解插件"
         }
     };

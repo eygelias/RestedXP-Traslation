@@ -197,7 +197,77 @@ def _neutralize_locale_guards(guides_dir: Path) -> int:
     return n
 
 
-def repair_addon(addon_path: Path, log: LogFn = None, guides_subdir: str = "Guides") -> dict:
+def restore_translated_guides(src: Path, addon_path: Path, log: LogFn = None) -> dict:
+    """Copia guias traducidas (.lua) dentro de Guides/forever/ del addon."""
+    res = {"copied": [], "skipped": [], "missing": True}
+    src = Path(src)
+    if not src.is_dir():
+        _log(log, f"  ! Carpeta de guias traducidas no encontrada: {src}")
+        return res
+    res["missing"] = False
+
+    dest_root = addon_path / "Guides" / "forever"
+    dest_dungeon = dest_root / "dungeon"
+    dest_root.mkdir(parents=True, exist_ok=True)
+    dest_dungeon.mkdir(parents=True, exist_ok=True)
+
+    def copy_lua(src_dir: Path, dest_dir: Path, label: str):
+        if not src_dir.is_dir():
+            return
+        for f in sorted(src_dir.glob("*.lua")):
+            try:
+                (dest_dir / f.name).write_bytes(f.read_bytes())
+                res["copied"].append(f"{label}/{f.name}")
+            except OSError as e:
+                res["skipped"].append(f"{f.name}: {e}")
+
+    copy_lua(src, dest_root, "forever")
+    for sub in ("dungeon", "dungeon-espanol", "dungeon-espaol", "dungeon_esp"):
+        copy_lua(src / sub, dest_dungeon, "forever/dungeon")
+    # la carpeta puede llamarse dungeon-español (con ñ)
+    for sub in src.iterdir():
+        if sub.is_dir() and sub.name.lower().startswith("dungeon"):
+            copy_lua(sub, dest_dungeon, "forever/dungeon")
+
+    if res["copied"]:
+        _log(log, f"  OK guias traducidas restauradas: {len(res['copied'])} archivo(s)")
+    else:
+        _log(log, f"  - No se encontraron .lua en {src}")
+    return res
+
+
+def force_all_guides_visible(wow_root: Path, log: LogFn = None) -> list:
+    """Fuerza que el addon muestre todas las guias en el selector."""
+    hits = []
+    wtf = Path(wow_root) / "WTF"
+    if not wtf.is_dir():
+        return hits
+
+    for sv in wtf.rglob("*.lua"):
+        if not sv.name.lower().startswith("rxp"):
+            continue
+        try:
+            body, bom = _read(sv)
+        except (OSError, UnicodeDecodeError):
+            continue
+        new = re.sub(r"(hideUnusedGuides\s*=\s*)true", r"\1false", body, flags=re.I)
+        new = re.sub(
+            r"(\[\s*guideDisabled\s*\]\s*=\s*)\{[^{}]*\}",
+            r"\1{}",
+            new,
+            count=1,
+            flags=re.I | re.S,
+        )
+        if new != body:
+            _backup(sv)
+            _write(sv, new, bom)
+            hits.append(str(sv))
+            _log(log, f"  OK {sv.name}: guias marcadas como visibles")
+    return hits
+
+
+def repair_addon(addon_path: Path, log: LogFn = None, guides_subdir: str = "Guides",
+                 guides_src: Path = None) -> dict:
     """Aplica todas las reparaciones. Devuelve un resumen dict."""
     summary = {
         "addon": str(addon_path),
@@ -261,6 +331,20 @@ def repair_addon(addon_path: Path, log: LogFn = None, guides_subdir: str = "Guid
     else:
         _log(log, "  · Guides: sin guards que parchear")
 
+    # 5) restaurar guías traducidas (si nos dicen dónde están)
+    if guides_src:
+        r = restore_translated_guides(Path(guides_src), addon_path, log=log)
+        summary["guides_restored"] = r.get("copied", [])
+        # los .lua restaurados traen el guard original: repatchearlos
+        if r.get("copied"):
+            n2 = _neutralize_locale_guards(guides)
+            if n2:
+                _log(log, f"  ✔ Guides restaurados: {n2} guard(s) neutralizado(s)")
+
+    # 6) forzar que se vean todas las guías en el selector
+    if wow:
+        summary["visible"] = force_all_guides_visible(wow, log=log)
+
     summary["ok"] = True
     summary["message"] = (
         f"Listo: {len(hits) if wow else 0} AddOns.txt, "
@@ -272,14 +356,14 @@ def repair_addon(addon_path: Path, log: LogFn = None, guides_subdir: str = "Guid
     return summary
 
 
-def repair_from_any_path(path: Path, log: LogFn = None) -> dict:
+def repair_from_any_path(path: Path, log: LogFn = None, guides_src: Path = None) -> dict:
     """Acepta la carpeta del addon, Guides/, forever/ o un .lua suelto."""
     addon = find_addon_root(path)
     if not addon:
         msg = f"No pude localizar RXPGuides desde: {path}"
         _log(log, "⚠ " + msg)
         return {"ok": False, "message": msg}
-    return repair_addon(addon, log=log)
+    return repair_addon(addon, log=log, guides_src=guides_src)
 
 
 if __name__ == "__main__":

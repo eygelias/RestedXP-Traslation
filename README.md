@@ -45,6 +45,15 @@ RXPGuides trae un **bloqueo de idioma** que hace que el addon **ignore las guía
 
 ### El crack
 
+Además de desbloquear, **Crackear restaura tus guías traducidas** dentro del addon (las copia a Guides/forever/) y marca todas las guías como visibles en el selector. Así, tras una actualización de RXPGuides que haya pisado tus traducciones, un clic lo deja todo como estaba.
+
+La carpeta de guías traducidas se elige en el panel **INTERFAZ DEL ADDON → Guías:** (se recuerda entre sesiones).
+
+> **Sin ventanas negras:** el programa lanza sus subprocesos ocultos (
+o_console.py), para que no destelle un CMD al traducir.
+
+### El crack
+
 El botón **🔧 Crackear** (antes «Reparar»; y se aplica solo al terminar una traducción) **levanta los tres candados**:
 
 1. Habilita `RXPGuides` en `AddOns.txt` de todos los personajes.

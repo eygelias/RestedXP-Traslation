@@ -61,6 +61,7 @@ class Bridge(QObject):
         self.stop_requested = False
         self.ui_lang = "esES"
         self.addon_dir = ""
+        self.guides_dir = ""
         self.base_input_dir = None
         self._config_file = WORK_DIR / "config.json"
         self._load_config()
@@ -97,6 +98,8 @@ class Bridge(QObject):
                     self.base_input_dir = cfg["base_input_dir"]
                 if cfg.get("addon_dir"):
                     self.addon_dir = cfg["addon_dir"]
+                    if cfg.get("guides_dir"):
+                        self.guides_dir = cfg["guides_dir"]
         except Exception:
             pass
 
@@ -107,7 +110,7 @@ class Bridge(QObject):
                 "output_dir": self.output_dir,
                 "selected_files": list(self.selected_files),
                 "base_input_dir": self.base_input_dir,
-                "addon_dir": getattr(self, "addon_dir", ""),
+                "addon_dir": getattr(self, "addon_dir", ""),                "guides_dir": getattr(self, "guides_dir", ""),
             }
             with open(self._config_file, 'w', encoding='utf-8') as f:
                 json.dump(cfg, f, ensure_ascii=False, indent=2)
@@ -179,6 +182,16 @@ class Bridge(QObject):
             return json.dumps({"dir": folder})
         return json.dumps({"dir": getattr(self, 'addon_dir', '')})
 
+    @pyqtSlot(result=str)
+    def select_guides_folder(self):
+        """Selecciona la carpeta con las guías traducidas (para Crackear)."""
+        folder = QFileDialog.getExistingDirectory(self.window, "Seleccionar carpeta de guías traducidas")
+        if folder:
+            self.guides_dir = folder
+            self._save_config()
+            return json.dumps({"dir": folder})
+        return json.dumps({"dir": getattr(self, "guides_dir", "")})
+
     @pyqtSlot()
     def open_output_folder(self):
         os.startfile(self.output_dir)
@@ -203,7 +216,15 @@ class Bridge(QObject):
     def _fix_addon_worker(self, target):
         try:
             from fix_addon_guides import repair_from_any_path
-            repair_from_any_path(Path(target), log=self._log)
+            src = getattr(self, "guides_dir", "") or ""
+            if not src:
+                out = Path(self.output_dir)
+                for cand in (out / "forever", out):
+                    if cand.is_dir() and any(cand.glob("*.lua")):
+                        src = str(cand)
+                        break
+            repair_from_any_path(Path(target), log=self._log,
+                                guides_src=Path(src) if src else None)
         except Exception as e:
             self._log(f"❌ Error reparando el addon: {e}")
         finally:
@@ -235,7 +256,14 @@ class Bridge(QObject):
             self._log("ℹ Ruta de guías fuera del cliente — omite la reparación automática del addon")
             return
         self._log("🔧 Auto-crack del addon (para que las guías aparezcan en juego)…")
-        repair_addon(addon, log=self._log)
+        src = getattr(self, "guides_dir", "") or ""
+        if not src:
+            out = Path(self.output_dir)
+            for cand in (out / "forever", out):
+                if cand.is_dir() and any(cand.glob("*.lua")):
+                    src = str(cand)
+                    break
+        repair_addon(addon, log=self._log, guides_src=Path(src) if src else None)
 
     @pyqtSlot()
     def close_app(self):
