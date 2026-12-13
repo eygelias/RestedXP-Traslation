@@ -167,6 +167,51 @@ def overlay_client_names(result: dict) -> int:
 POLESTAR_LOCALES = ("deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW")
 
 
+
+def overlay_client_quests(result: dict) -> int:
+    """Aplica database/client_quests_<locale>.json (títulos del caché WDB).
+
+    El caché del cliente es la verdad de terreno para los títulos de misión:
+    sobrescribe lo que venga de QuestieDB/Polestar y añade misiones nuevas.
+    """
+    total = 0
+    quests = result.setdefault("quests", {})
+    by_id = {}
+    for key, data in quests.items():
+        if isinstance(data, dict) and isinstance(data.get("id"), int):
+            by_id[data["id"]] = key
+    for cpath in sorted(DATABASE_DIR.glob("client_quests_*.json")):
+        locale = cpath.stem.replace("client_quests_", "")
+        try:
+            payload = json.loads(cpath.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        changed = 0
+        for qid_str, title in payload.items():
+            title = str(title or "").strip()
+            if not title:
+                continue
+            try:
+                qid = int(qid_str)
+            except (TypeError, ValueError):
+                continue
+            key = by_id.get(qid)
+            if key is None:
+                key = str(qid)
+                by_id[qid] = key
+                quests[key] = {"id": qid}
+            entry = quests[key]
+            if str(entry.get(locale) or "") != title:
+                entry[locale] = title
+                entry[f"client_{locale}"] = True
+                entry.setdefault("en", entry.get("en") or title)
+                changed += 1
+        if changed:
+            print(f"  {locale}/quests: {changed} títulos corregidos con el cliente")
+            total += changed
+    return total
+
+
 def overlay_polestar(result: dict) -> int:
     """Polestar = fuente PRINCIPAL de entidades (datos de las tablas del cliente,
     9 idiomas, extraídos de Polestar_Codex + Polestar_<locale>/Names.lua).
@@ -281,6 +326,7 @@ def main() -> int:
     # ── Overlay del CLIENTE (nombres vistos en juego en este equipo) ──
     print(f"\n── Nombres reales del cliente (caché WDB) ──")
     total_client = overlay_client_names(result)
+    total_client += overlay_client_quests(result)
     print(f"  Total nombres de cliente aplicados: {total_client}")
     result["meta"]["client_names_merged"] = total_client
 

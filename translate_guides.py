@@ -1072,6 +1072,28 @@ class DescriptionTranslator:
 # ─────────────────────────────────────────────────────────
 
 
+# Palabras que delatan una frase descriptiva (no un nombre propio).
+_PHRASE_HINTS = re.compile(
+    r"\b(the|of|for|and|a|an|to|from|with|in|on|at|de|del|la|el|los|las|un|una)\b",
+    re.IGNORECASE,
+)
+
+
+def looks_like_phrase(name: str) -> bool:
+    """True si 'name' parece descripción traducible y no un nombre propio.
+
+    Se usa como respaldo: sin entrada oficial en la DB, solo se traduce lo
+    que parezca frase. Un nombre propio ("Morgan Stern", "Ruuzel") se
+    conserva tal cual, igual que hace el cliente.
+    """
+    if not name or len(name) < 5:
+        return False
+    words = name.split()
+    if len(words) >= 3:
+        return True
+    return bool(_PHRASE_HINTS.search(name))
+
+
 class GuideTranslator:
     """
     Motor V6. Traduce texto visible respetando:
@@ -1230,6 +1252,15 @@ class GuideTranslator:
             translated = self.db.translate_entity(name, file=file, line=line_no, context=context)
         else:
             translated = self.db.translate_name(sections[0], name, file=file, line=line_no, context=context)
+        # Respaldo MT: sin traducción oficial, si parece frase (no nombre
+        # propio) se traduce para no dejar inglés. Sintaxis intacta.
+        if translated == name and looks_like_phrase(name):
+            try:
+                mt = self.descriptions.translate(name)
+                if mt and mt != name:
+                    translated = mt
+            except Exception:
+                pass
         return f"{translated}::{entity_id}" if entity_id else translated
 
     def _resolve_bracket_unit(self, inner: str, *, file: str, line_no: int) -> str:
